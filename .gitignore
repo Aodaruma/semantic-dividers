@@ -1,0 +1,17 @@
+# Editors
+.vscode
+*.iml
+.idea
+
+# npm
+node_modules
+
+# Production bundle is attached to releases, not committed.
+main.js
+*.map
+
+# Obsidian
+data.json
+
+# macOS
+.DS_Store

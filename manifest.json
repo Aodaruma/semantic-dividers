@@ -1,0 +1,10 @@
+{
+	"id": "semantic-dividers",
+	"name": "Semantic Dividers",
+	"version": "0.1.0",
+	"minAppVersion": "1.8.0",
+	"description": "Styles Markdown thematic breaks according to their source marker.",
+	"author": "Aodaruma",
+	"authorUrl": "https://github.com/Aodaruma",
+	"isDesktopOnly": false
+}

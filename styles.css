@@ -1,0 +1,113 @@
+/*
+ * Semantic Dividers styles are scoped to plugin-owned classes. The custom
+ * properties are set on each Obsidian window by the plugin settings controller.
+ */
+
+body.semantic-dividers-enabled
+	.semantic-divider.semantic-divider-major {
+	--semantic-divider-width: var(--semantic-divider-major-width);
+	--semantic-divider-thickness: var(--semantic-divider-major-thickness);
+	--semantic-divider-opacity: var(--semantic-divider-major-opacity);
+	--semantic-divider-margin-top: var(--semantic-divider-major-margin-top);
+	--semantic-divider-margin-bottom: var(--semantic-divider-major-margin-bottom);
+	--semantic-divider-line-style: var(--semantic-divider-major-line-style);
+}
+
+body.semantic-dividers-enabled
+	.semantic-divider.semantic-divider-medium {
+	--semantic-divider-width: var(--semantic-divider-medium-width);
+	--semantic-divider-thickness: var(--semantic-divider-medium-thickness);
+	--semantic-divider-opacity: var(--semantic-divider-medium-opacity);
+	--semantic-divider-margin-top: var(--semantic-divider-medium-margin-top);
+	--semantic-divider-margin-bottom: var(--semantic-divider-medium-margin-bottom);
+	--semantic-divider-line-style: var(--semantic-divider-medium-line-style);
+}
+
+body.semantic-dividers-enabled
+	.semantic-divider.semantic-divider-minor {
+	--semantic-divider-width: var(--semantic-divider-minor-width);
+	--semantic-divider-thickness: var(--semantic-divider-minor-thickness);
+	--semantic-divider-opacity: var(--semantic-divider-minor-opacity);
+	--semantic-divider-margin-top: var(--semantic-divider-minor-margin-top);
+	--semantic-divider-margin-bottom: var(--semantic-divider-minor-margin-bottom);
+	--semantic-divider-line-style: var(--semantic-divider-minor-line-style);
+}
+
+body.semantic-dividers-enabled:not(.semantic-dividers-major-disabled)
+	hr.semantic-divider.semantic-divider-major,
+body.semantic-dividers-enabled:not(.semantic-dividers-medium-disabled)
+	hr.semantic-divider.semantic-divider-medium,
+body.semantic-dividers-enabled:not(.semantic-dividers-minor-disabled)
+	hr.semantic-divider.semantic-divider-minor {
+	box-sizing: border-box;
+	width: var(--semantic-divider-width);
+	height: 0;
+	margin-top: var(--semantic-divider-margin-top);
+	margin-right: auto;
+	margin-bottom: var(--semantic-divider-margin-bottom);
+	margin-left: auto;
+	border: 0;
+	border-top-color: var(--background-modifier-border);
+	border-top-style: var(--semantic-divider-line-style);
+	border-top-width: var(--semantic-divider-thickness);
+	opacity: var(--semantic-divider-opacity);
+}
+
+body.semantic-dividers-enabled
+	.markdown-source-view.mod-cm6.is-live-preview
+	.cm-line.semantic-divider-line {
+	position: relative;
+}
+
+body.semantic-dividers-enabled:not(.semantic-dividers-major-disabled)
+	.markdown-source-view.mod-cm6.is-live-preview
+	.cm-line.semantic-divider-line.semantic-divider-major:not(.semantic-divider-source-visible),
+body.semantic-dividers-enabled:not(.semantic-dividers-medium-disabled)
+	.markdown-source-view.mod-cm6.is-live-preview
+	.cm-line.semantic-divider-line.semantic-divider-medium:not(.semantic-divider-source-visible),
+body.semantic-dividers-enabled:not(.semantic-dividers-minor-disabled)
+	.markdown-source-view.mod-cm6.is-live-preview
+	.cm-line.semantic-divider-line.semantic-divider-minor:not(.semantic-divider-source-visible) {
+	min-height: calc(
+		var(--semantic-divider-margin-top) + var(--semantic-divider-thickness) +
+			var(--semantic-divider-margin-bottom)
+	);
+}
+
+body.semantic-dividers-enabled:not(.semantic-dividers-major-disabled)
+	.markdown-source-view.mod-cm6.is-live-preview
+	.cm-line.semantic-divider-line.semantic-divider-major:not(.semantic-divider-source-visible)
+	> *,
+body.semantic-dividers-enabled:not(.semantic-dividers-medium-disabled)
+	.markdown-source-view.mod-cm6.is-live-preview
+	.cm-line.semantic-divider-line.semantic-divider-medium:not(.semantic-divider-source-visible)
+	> *,
+body.semantic-dividers-enabled:not(.semantic-dividers-minor-disabled)
+	.markdown-source-view.mod-cm6.is-live-preview
+	.cm-line.semantic-divider-line.semantic-divider-minor:not(.semantic-divider-source-visible)
+	> * {
+	display: none;
+}
+
+body.semantic-dividers-enabled:not(.semantic-dividers-major-disabled)
+	.markdown-source-view.mod-cm6.is-live-preview
+	.cm-line.semantic-divider-line.semantic-divider-major:not(.semantic-divider-source-visible)::after,
+body.semantic-dividers-enabled:not(.semantic-dividers-medium-disabled)
+	.markdown-source-view.mod-cm6.is-live-preview
+	.cm-line.semantic-divider-line.semantic-divider-medium:not(.semantic-divider-source-visible)::after,
+body.semantic-dividers-enabled:not(.semantic-dividers-minor-disabled)
+	.markdown-source-view.mod-cm6.is-live-preview
+	.cm-line.semantic-divider-line.semantic-divider-minor:not(.semantic-divider-source-visible)::after {
+	position: absolute;
+	top: var(--semantic-divider-margin-top);
+	left: 50%;
+	box-sizing: border-box;
+	width: var(--semantic-divider-width);
+	height: 0;
+	border-top-color: var(--background-modifier-border);
+	border-top-style: var(--semantic-divider-line-style);
+	border-top-width: var(--semantic-divider-thickness);
+	content: "";
+	opacity: var(--semantic-divider-opacity);
+	transform: translateX(-50%);
+}
