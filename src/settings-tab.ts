@@ -1,26 +1,23 @@
-import { App, PluginSettingTab, Setting } from 'obsidian';
+import {
+	App,
+	PluginSettingTab,
+	Setting,
+	type SettingDefinitionItem,
+} from 'obsidian';
 import type SemanticDividersPlugin from './main';
+import {
+	createSettingDefinitions,
+	DIVIDER_LABELS,
+	isDividerLineStyle,
+	LINE_STYLE_LABELS,
+} from './settings-definitions';
 import {
 	DEFAULT_SETTINGS,
 	DIVIDER_KINDS,
 	normalizeSettings,
 	type DividerKind,
-	type DividerLineStyle,
 	type DividerStyleSettings,
 } from './settings';
-
-const LINE_STYLE_LABELS: Readonly<Record<DividerLineStyle, string>> = {
-	solid: 'Solid',
-	dashed: 'Dashed',
-	dotted: 'Dotted',
-	double: 'Double',
-};
-
-const DIVIDER_LABELS: Readonly<Record<DividerKind, string>> = {
-	major: 'Major divider (---)',
-	medium: 'Medium divider (***)',
-	minor: 'Minor divider (___)',
-};
 
 export class SemanticDividersSettingTab extends PluginSettingTab {
 	constructor(
@@ -31,6 +28,22 @@ export class SemanticDividersSettingTab extends PluginSettingTab {
 	}
 
 	display(): void {
+		this.renderLegacySettings();
+	}
+
+	getSettingDefinitions(): SettingDefinitionItem[] {
+		return createSettingDefinitions({
+			getSettings: () => this.plugin.settings,
+			saveSettings: () => this.plugin.saveSettings(),
+			restoreDefaults: async () => {
+				this.plugin.settings = normalizeSettings(DEFAULT_SETTINGS);
+				await this.plugin.saveSettings();
+				this.refreshDeclarativeSettings();
+			},
+		});
+	}
+
+	private renderLegacySettings(): void {
 		const { containerEl } = this;
 		containerEl.empty();
 
@@ -70,12 +83,19 @@ export class SemanticDividersSettingTab extends PluginSettingTab {
 			.setName('Restore default styles')
 			.setDesc('Reset all syntax and divider appearance settings.')
 			.addButton((button) =>
-				button.setButtonText('Restore defaults').onClick(async () => {
-					this.plugin.settings = normalizeSettings(DEFAULT_SETTINGS);
-					await this.plugin.saveSettings();
-					this.display();
-				}),
+					button.setButtonText('Restore defaults').onClick(async () => {
+						this.plugin.settings = normalizeSettings(DEFAULT_SETTINGS);
+						await this.plugin.saveSettings();
+						this.renderLegacySettings();
+					}),
 			);
+	}
+
+	private refreshDeclarativeSettings(): void {
+		const update = Reflect.get(this, 'update');
+		if (typeof update === 'function') {
+			Reflect.apply(update, this, []);
+		}
 	}
 
 	private addDividerSettings(containerEl: HTMLElement, kind: DividerKind): void {
@@ -178,15 +198,10 @@ export class SemanticDividersSettingTab extends PluginSettingTab {
 				slider
 					.setLimits(minimum, maximum, step)
 					.setValue(settings[property])
-					.setDynamicTooltip()
 					.onChange(async (value) => {
 						settings[property] = value;
 						await this.plugin.saveSettings();
 					}),
 			);
 	}
-}
-
-function isDividerLineStyle(value: string): value is DividerLineStyle {
-	return Object.prototype.hasOwnProperty.call(LINE_STYLE_LABELS, value);
 }

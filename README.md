@@ -135,10 +135,10 @@ elements already supplied to the editor and preview APIs.
 
 ## Release status
 
-Version `0.1.0` is the initial development release. Before submission to the
-Obsidian Community Plugins catalog, the project still needs manual verification
-in current desktop and mobile Obsidian builds, a published GitHub release, and a
-submission pull request to `obsidianmd/obsidian-releases`.
+Version `0.1.0` is the initial public release. Before submission to the Obsidian
+Community directory, the plugin still needs manual verification in current
+desktop and mobile Obsidian builds. The remaining checks are tracked in the
+repository's issue tracker.
 
 ## License
 
